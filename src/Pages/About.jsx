@@ -218,10 +218,8 @@ const AboutPage = () => {
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-        Saya adalah mahasiswa Teknik Komputer yang berfokus pada pengembangan Front-End dan design UI/UX. 
-Saya berdedikasi untuk merancang pengalaman digital yang menarik sekaligus mencari solusi paling efektif dalam tiap proyek yang saya kerjakan.
-
-                  </p>
+              Saya adalah mahasiswa Teknik Komputer yang berfokus pada Full-Stack Web Development. Memiliki ketertarikan dalam membangun aplikasi web, mulai dari pengembangan Front-End, Back-End, hingga pengelolaan database. Terus mengembangkan keterampilan teknis melalui berbagai proyek untuk menciptakan solusi digital yang fungsional dan efektif.
+            </p>
 
                {/* Quote Section */}
       <div 
@@ -246,7 +244,12 @@ Saya berdedikasi untuk merancang pengalaman digital yang menarik sekaligus menca
       </div>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <a href="https://drive.google.com/file/d/1y763ThtTVzh7dzXZYcjqsGe5HQd74YWx/view?usp=sharing" className="w-full lg:w-auto">
+              <a
+                href="https://drive.google.com/file/d/1KrC4mIaRCxz_GqcEIjWu_UlAP1zu70hw/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full lg:w-auto"
+              >
               <button 
                 data-aos="fade-up"
                 data-aos-duration="800"

@@ -15,7 +15,25 @@ import TechStackIcon from "../components/TechStackIcon";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
-import { Code, Award, Boxes } from "lucide-react";
+import {
+  Code,
+  Code2,
+  Award,
+  Boxes,
+  Layout,
+  Server,
+  Database,
+  Wrench,
+  Smartphone,
+  Webhook,
+  Zap,
+  ArrowLeftRight,
+  Compass,
+  Figma,
+  GitBranch,
+  Github,
+  Terminal,
+} from "lucide-react";
 
 
 const ToggleButton = ({ onClick, isShowingMore }) => (
@@ -102,20 +120,56 @@ function a11yProps(index) {
   };
 }
 
-// techStacks tetap sama
-const techStacks = [
-  { icon: "html.svg", language: "HTML" },
-  { icon: "css.svg", language: "CSS" },
-  { icon: "javascript.svg", language: "JavaScript" },
-  { icon: "tailwind.svg", language: "Tailwind CSS" },
-  { icon: "reactjs.svg", language: "ReactJS" },
-  { icon: "vite.svg", language: "Vite" },
-  { icon: "nodejs.svg", language: "Node JS" },
-  { icon: "bootstrap.svg", language: "Bootstrap" },
-  { icon: "firebase.svg", language: "Firebase" },
-  { icon: "MUI.svg", language: "Material UI" },
-  { icon: "vercel.svg", language: "Vercel" },
-  { icon: "SweetAlert.svg", language: "SweetAlert2" },
+const techStackCategories = [
+  {
+    title: "Programming Languages",
+    icon: Code2,
+    items: [
+      { icon: "javascript.svg", language: "JavaScript" },
+      { icon: "html.svg", language: "HTML5" },
+      { icon: "css.svg", language: "CSS3" },
+    ],
+  },
+  {
+    title: "Frontend Development",
+    icon: Layout,
+    items: [
+      { icon: "reactjs.svg", language: "React.js" },
+      { icon: "reactjs.svg", language: "React Native" },
+      { icon: "vite.svg", language: "Vite" },
+      { iconComponent: Smartphone, accentColor: "text-slate-200", language: "Expo" },
+      { iconComponent: Compass, accentColor: "text-indigo-400", language: "React Navigation" },
+    ],
+  },
+  {
+    title: "Backend Development",
+    icon: Server,
+    items: [
+      { icon: "nodejs.svg", language: "Node.js" },
+      { iconComponent: Server, accentColor: "text-emerald-400", language: "Express.js" },
+      { iconComponent: Webhook, accentColor: "text-indigo-400", language: "REST API" },
+      { iconComponent: ArrowLeftRight, accentColor: "text-purple-400", language: "Axios" },
+    ],
+  },
+  {
+    title: "Database",
+    icon: Database,
+    items: [
+      { iconComponent: Database, accentColor: "text-sky-400", language: "PostgreSQL" },
+      { iconComponent: Zap, accentColor: "text-emerald-400", language: "Supabase" },
+    ],
+  },
+  {
+    title: "Tools & Platforms",
+    icon: Wrench,
+    items: [
+      { iconComponent: GitBranch, accentColor: "text-orange-400", language: "Git" },
+      { iconComponent: Github, accentColor: "text-gray-200", language: "GitHub" },
+      { iconComponent: Terminal, accentColor: "text-sky-400", language: "Visual Studio Code" },
+      { icon: "vercel.svg", language: "Vercel" },
+      { iconComponent: Figma, accentColor: "text-pink-400", language: "Figma" },
+    ],
+  },
 ];
 
 export default function FullWidthTabs() {
@@ -361,18 +415,42 @@ export default function FullWidthTabs() {
           </TabPanel>
 
           <TabPanel value={value} index={2} dir={theme.direction}>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
-                {techStacks.map((stack, index) => (
-                  <div
-                    key={index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
-                  >
-                    <TechStackIcon TechStackIcon={stack.icon} Language={stack.language} />
+            <div className="container mx-auto overflow-hidden pb-[5%] space-y-8">
+              {techStackCategories.map((category) => {
+                const CategoryIcon = category.icon;
+                return (
+                  <div key={category.title} className="space-y-4">
+                    <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
+                      <div className="p-2 rounded-lg bg-indigo-500/15 border border-indigo-500/25">
+                        <CategoryIcon className="w-4 h-4 text-indigo-400" />
+                      </div>
+                      <h3 className="text-base sm:text-lg font-semibold bg-gradient-to-r from-white via-indigo-200 to-purple-200 bg-clip-text text-transparent">
+                        {category.title}
+                      </h3>
+                      <span className="ml-auto text-xs text-slate-400 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">
+                        {category.items.length}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5">
+                      {category.items.map((stack, index) => (
+                        <div
+                          key={stack.language}
+                          data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
+                          data-aos-duration={index % 3 === 0 ? "800" : index % 3 === 1 ? "1000" : "800"}
+                        >
+                          <TechStackIcon
+                            TechStackIcon={stack.icon}
+                            IconComponent={stack.iconComponent}
+                            accentColor={stack.accentColor}
+                            Language={stack.language}
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                ))}
-              </div>
+                );
+              })}
             </div>
           </TabPanel>
         </SwipeableViews>
